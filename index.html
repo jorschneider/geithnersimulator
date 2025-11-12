@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geithner Simulator - Choose Your Version</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 30px rgba(100, 200, 255, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #e8eaf6;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 1.1em;
+            color: #b0bec5;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        
+        .update-banner {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .update-banner h3 {
+            color: #e8eaf6;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .update-banner p {
+            color: #b0bec5;
+            line-height: 1.6;
+        }
+        
+        .version-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+
+        .versions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .version-card {
+            background: white;
+            color: #2c3e50;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .version-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .version-card.advanced::before {
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .version-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .badge.standard {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .badge.advanced {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .version-card h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .version-card .description {
+            font-size: 1.1em;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .features {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .features li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #34495e;
+            line-height: 1.6;
+        }
+
+        .features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
+            padding: 15px 0;
+            border-top: 2px solid #ecf0f1;
+            border-bottom: 2px solid #ecf0f1;
+            font-size: 0.95em;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meta-label {
+            color: #7f8c8d;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+        }
+
+        .meta-value {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .play-button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .version-card.advanced .play-button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 10px 25px rgba(240, 147, 251, 0.4);
+        }
+
+        .play-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.5);
+        }
+
+        .version-card.advanced .play-button:hover {
+            box-shadow: 0 15px 35px rgba(240, 147, 251, 0.5);
+        }
+
+        .info-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .info-section h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #e8eaf6;
+        }
+
+        .info-section p {
+            color: #b0bec5;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .info-section a {
+            color: #64b5f6;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .info-section a:hover {
+            border-bottom-color: #64b5f6;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .versions {
+                grid-template-columns: 1fr;
+            }
+
+            .version-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>The Geithner Simulator<span class="version-tag">v3.6</span></h1>
+            <p class="subtitle">Foaming the Runway</p>
+            <p class="tagline">Navigate the 2009 housing crisis as Treasury Secretary Timothy Geithner</p>
+        </div>
+        
+        <div class="update-banner">
+            <h3>🎉 Recently Updated - Version 3.6: Data Visualization & Enhanced Scenarios</h3>
+            <p>
+                <strong>NEW:</strong> Interactive charts with Chart.js (bar, doughnut, radar, polar area), 
+                deeply enhanced Congressional hearing with dynamic Elizabeth Warren testimony, sophisticated 
+                Europe contagion crisis modeling, and visual comparison to Geithner's actual outcomes. 
+                PhD-level analytics with beautiful data visualization.
+            </p>
+        </div>
+
+        <div class="versions">
+            <!-- Standard Version -->
+            <div class="version-card standard">
+                <span class="badge standard">📱 STANDARD VERSION</span>
+                <h2>Narrative Experience</h2>
+                <p class="description">
+                    Walk in Geithner's shoes through an interactive narrative featuring real quotes from his memoir "Stress Test." Perfect for understanding the human dilemmas and political constraints.
+                </p>
+
+                <ul class="features">
+                    <li>Real quotes from "Stress Test"</li>
+                    <li>3-act story structure</li>
+                    <li>Multiple endings based on your choices</li>
+                    <li>Beautiful animations and visuals</li>
+                    <li>Historical context and analysis</li>
+                </ul>
+
+                <div class="meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Best For</span>
+                        <span class="meta-value">General Audience</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Level</span>
+                        <span class="meta-value">Undergraduate</span>
+                    </div>
+                </div>
+
+                <a href="index-standard.html" class="play-button">Play Standard Version</a>
+            </div>
+
+            <!-- Advanced Version -->
+            <div class="version-card advanced">
+                <span class="badge advanced">🎓 ADVANCED VERSION</span>
+                <h2>Policy Laboratory</h2>
+                <p class="description">
+                    PhD-level simulation with quantitative economic modeling, theoretical frameworks, and custom policy design. For serious students, researchers, and policy professionals.
+                </p>
+
+                <ul class="features">
+                    <li>5 theoretical economic frameworks</li>
+                    <li>Custom policy design laboratory</li>
+                    <li>Quantitative modeling & predictions</li>
+                    <li>15+ academic papers integrated</li>
+                    <li>Data visualization & analysis</li>
+                    <li>Research mode with detailed notes</li>
+                </ul>
+
+                <div class="meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Best For</span>
+                        <span class="meta-value">PhD / Research</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Level</span>
+                        <span class="meta-value">Graduate+</span>
+                    </div>
+                </div>
+
+                <a href="index-advanced.html" class="play-button">Enter Policy Lab</a>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>About This Simulation</h3>
+            <p>
+                This educational tool explores one of the most controversial decisions of the 2008 financial crisis: 
+                how much should the government spend helping homeowners versus stabilizing banks? 
+                Based on Timothy Geithner's memoir and the academic literature, you'll face the same impossible 
+                trade-offs he did. There are no easy answers—only difficult choices with lasting consequences.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

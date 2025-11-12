@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geithner Simulator: Foaming the Runway</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Intro Screen -->
+        <div id="intro-screen" class="screen active">
+            <div class="header">
+                <h1>The Geithner Simulator</h1>
+                <h2>Foaming the Runway</h2>
+            </div>
+            <div class="content">
+                <div class="scenario-intro">
+                    <p class="date">Washington, D.C. - March 2009</p>
+                    <p class="context">You are <strong>Timothy Geithner</strong>, newly confirmed Treasury Secretary in January 2009. You've just helped navigate the worst financial crisis since the Great Depression. Banks are stabilized—barely—but a housing catastrophe is unfolding.</p>
+                    
+                    <div class="crisis-stats">
+                        <div class="stat">
+                            <span class="stat-label">Foreclosure Filings (2008):</span>
+                            <span class="stat-value danger">3.2 million</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Homeowners Underwater:</span>
+                            <span class="stat-value danger">11 million</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Home Price Decline:</span>
+                            <span class="stat-value danger">-32%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Political Capital:</span>
+                            <span class="stat-value warning">LOW</span>
+                        </div>
+                    </div>
+
+                    <div class="dilemma">
+                        <h3>Your Dilemma</h3>
+                        <p>The public is demanding homeowner relief. Elizabeth Warren, Congressional progressives, and the media are calling for a massive bailout for Main Street—"You saved the banks, now save the people."</p>
+                        <p>But you face brutal constraints:</p>
+                        <ul>
+                            <li>Only ~$75 billion in TARP funds remaining</li>
+                            <li>Banks still fragile—more stress could trigger new failures</li>
+                            <li>Hard to distinguish who deserves help vs. who speculated</li>
+                            <li>Your economic instinct: <em>stabilizing banks restores credit, which helps housing faster</em></li>
+                            <li>Congressional opposition to "rewarding irresponsibility"</li>
+                        </ul>
+                        <p class="insight">As Geithner wrote: "We looked carefully at all the grand plans floating around for universal mortgage refinancing or widespread principal reductions, but even if there had been some way to get them through Congress, we didn't think any of them would be a fair or economically effective use of taxpayer resources."</p>
+                    </div>
+                </div>
+                <button id="start-btn" class="primary-btn">Begin Scenario</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="header">
+                <h2 id="scene-title">Scene Title</h2>
+                <div class="resources">
+                    <div class="resource">
+                        <span class="resource-label">Available Funds:</span>
+                        <span id="funds-value" class="resource-value">$75B</span>
+                    </div>
+                    <div class="resource">
+                        <span class="resource-label">Political Capital:</span>
+                        <div class="meter">
+                            <div id="political-meter" class="meter-fill" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    <div class="resource">
+                        <span class="resource-label">Market Confidence:</span>
+                        <div class="meter">
+                            <div id="confidence-meter" class="meter-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="resource">
+                        <span class="resource-label">Public Support:</span>
+                        <div class="meter">
+                            <div id="public-meter" class="meter-fill" style="width: 30%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div id="scene-content" class="scene-content">
+                    <!-- Dynamic content will go here -->
+                </div>
+
+                <div id="advisors" class="advisors-section">
+                    <!-- Advisor opinions will appear here -->
+                </div>
+
+                <div id="choices" class="choices-section">
+                    <!-- Choice buttons will appear here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="header">
+                <h1>Scenario Complete</h1>
+                <h2 id="results-title">Your Outcome</h2>
+            </div>
+            <div class="content">
+                <div id="results-content" class="results-content">
+                    <!-- Results will be populated here -->
+                </div>
+                <div class="results-actions">
+                    <button id="replay-btn" class="primary-btn">Play Again</button>
+                    <button id="learn-more-btn" class="secondary-btn">What Actually Happened</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historical Context Screen -->
+        <div id="history-screen" class="screen">
+            <div class="header">
+                <h1>What Actually Happened</h1>
+            </div>
+            <div class="content">
+                <div class="history-content">
+                    <h3>Geithner's Actual Choices</h3>
+                    <p>Timothy Geithner chose a moderate approach, implementing HAMP (Home Affordable Modification Program) with approximately $50 billion in funding.</p>
+                    
+                    <p class="insight">"Our biggest debate was whether to try to reduce overall mortgage loans or just monthly payments. The main problems with loan reduction were its huge up-front expense and minimal bang for the buck... roughly three-fourths of [underwater] families were still current on their mortgages." — Geithner, <em>Stress Test</em></p>
+                    
+                    <h4>The Program Design</h4>
+                    <p>Geithner's team designed HAMP to:</p>
+                    <ul>
+                        <li>Reduce monthly payments to 31% of income (not principal reduction)</li>
+                        <li>Provide incentives to servicers and lenders (voluntary participation)</li>
+                        <li>Target 3-4 million at-risk homeowners</li>
+                        <li>"Foam the runway"—slow foreclosures, buy time for recovery</li>
+                    </ul>
+                    
+                    <p class="insight">"We decided to focus our program on reducing monthly payments, rather than the overall principal, for at-risk homeowners. It felt like the least-bad option." — Geithner</p>
+
+                    <h4>The Criticism</h4>
+                    <ul>
+                        <li><strong>Neil Barofsky (TARP Inspector):</strong> Called it a failure, helping only ~1 million homeowners vs. 3-4 million promised</li>
+                        <li><strong>Elizabeth Warren:</strong> "The most damning evidence that [Treasury] cared more about Wall Street than Main Street"</li>
+                        <li><strong>Progressive Democrats:</strong> Demanded principal reduction and forced bank compliance</li>
+                        <li><strong>Rick Santelli's Tea Party Rant:</strong> Sparked right-wing backlash against "bailing out irresponsible homeowners"</li>
+                    </ul>
+                    
+                    <p class="insight">"The left would view our efforts to address the foreclosure crisis as woefully inadequate, and as the most damning evidence that we cared more about Wall Street than Main Street." — Geithner</p>
+
+                    <h4>Geithner's Defense</h4>
+                    <p>In his memoir, Geithner argued:</p>
+                    <ul>
+                        <li>"We couldn't legally force private owners of mortgages to give borrowers a break during tough times."</li>
+                        <li>"Too much of the assistance would go to people who didn't need it, and the economic bang for the buck would be much less powerful than other stimulus alternatives."</li>
+                        <li>"We also wanted to avoid spending billions of taxpayer dollars to restructure mortgages for families who would lose their homes even with government help."</li>
+                        <li>"Larry did point out that debt crises rarely end before governments help reduce excess debt burdens, but nobody had a feasible proposal for a cost-effective, well-targeted, large-scale debt reduction program."</li>
+                    </ul>
+
+                    <h4>The "Foaming the Runway" Controversy</h4>
+                    <p>During Bear Stearns' collapse in March 2008, Geithner used the metaphor "foam on the runway"—anything to mitigate damage from a crash you can't prevent. Critics heard: "I don't care if people suffer as long as we buy time for banks."</p>
+                    
+                    <p class="insight">"Even if we couldn't prevent an ugly crash, I wanted to explore ways to put 'foam on the runway'—anything to mitigate the damage." — Geithner on Bear Stearns weekend</p>
+
+                    <h4>The Outcome (2009-2015)</h4>
+                    <ul>
+                        <li>Housing market stabilized by 2012, fully recovered by 2015-2016</li>
+                        <li>No additional bank failures triggered by housing programs</li>
+                        <li>HAMP helped ~1 million families (far below 3-4 million goal)</li>
+                        <li>Millions still lost homes; recovery was slower for working class</li>
+                        <li>Political fallout contributed to Tea Party rise and populist movements on both left and right</li>
+                        <li>Geithner's reputation: economically vindicated, politically and morally contested</li>
+                    </ul>
+
+                    <h4>Historical Verdict</h4>
+                    <p>Economists and policymakers remain deeply divided.</p>
+                    <p><strong>Defenders argue:</strong> Geithner prevented depression, which would have hurt homeowners far more. The system stabilized. GDP growth resumed. The approach worked.</p>
+                    <p><strong>Critics argue:</strong> More could have been done. Debt relief was morally necessary. Political will, not economic constraints, was the real limit. Millions suffered unnecessarily.</p>
+                    <p class="insight">"We were never going to be able to save everyone who deserved to be saved. Our job was to prevent mass unemployment and a prolonged depression." — Geithner's bottom line</p>
+
+                    <h4>The Core Question</h4>
+                    <p>Did Geithner make the hard but right choice, or did he lack the courage and imagination to help more families? The debate continues—and this simulator lets you explore alternative paths.</p>
+                </div>
+                <button id="back-to-results-btn" class="primary-btn">Back to Results</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game-enhanced.js"></script>
+</body>
+</html>
+

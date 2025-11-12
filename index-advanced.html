@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geithner Simulator: Advanced Policy Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="advanced-styles.css">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <!-- Intro Screen -->
+        <div id="intro-screen" class="screen active">
+            <div class="header">
+                <h1>The Geithner Simulator</h1>
+                <h2>Advanced Policy Laboratory</h2>
+                <p style="color: #e8eaf6; font-size: 0.9em; margin-top: 10px;">PhD-Level Economic Policy Simulation</p>
+            </div>
+            <div class="content">
+                <div class="scenario-intro">
+                    <p class="date">Washington, D.C. - March 2009</p>
+                    <p class="context">You are <strong>Timothy Geithner</strong>, Treasury Secretary. This advanced simulation lets you:</p>
+                    
+                    <div class="crisis-stats">
+                        <div class="stat">
+                            <span class="stat-label">📊 Quantitative Economic Modeling</span>
+                            <span class="stat-value">Real multipliers, spillovers, systemic risk</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">🎓 Multiple Theoretical Frameworks</span>
+                            <span class="stat-value">Keynesian, Austrian, MMT, Behavioral, Institutional</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">🔬 Custom Policy Design</span>
+                            <span class="stat-value">Choose specific parameters, see predicted outcomes</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">📚 Academic Literature Integration</span>
+                            <span class="stat-value">Mian & Sufi, Bernanke, Reinhart & Rogoff, more</span>
+                        </div>
+                    </div>
+
+                    <div class="dilemma">
+                        <h3>The Central Economic Question</h3>
+                        <p><strong>What is the binding constraint on recovery?</strong></p>
+                        <ul>
+                            <li><strong>Household balance sheets</strong> (Mian & Sufi, 2014): Debt overhang prevents consumption</li>
+                            <li><strong>Bank capital</strong> (Bernanke, 1983): Credit channel must be restored first</li>
+                            <li><strong>Aggregate demand</strong> (Koo, 2008): Balance sheet recession requires fiscal expansion</li>
+                            <li><strong>Institutional constraints</strong> (Geithner, 2014): Legal/political limits bind policy</li>
+                        </ul>
+                        
+                        <p class="insight">Your theoretical framework shapes your policy choice. Different schools of thought predict radically different outcomes. Which economic model do you believe?</p>
+                    </div>
+
+                    <div class="academic-context">
+                        <h4>🎯 Learning Objectives (PhD Level)</h4>
+                        <ul>
+                            <li>Understand trade-offs between efficiency, equity, and political sustainability</li>
+                            <li>Apply competing macroeconomic frameworks to crisis response</li>
+                            <li>Evaluate moral hazard vs. systemic stability trade-offs quantitatively</li>
+                            <li>Design policy within institutional and political economy constraints</li>
+                            <li>Analyze counterfactual scenarios using economic models</li>
+                        </ul>
+                    </div>
+                </div>
+                <button id="start-btn" class="primary-btn">Enter Policy Laboratory</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="header">
+                <h2 id="scene-title">Scene Title</h2>
+                <div class="resources">
+                    <div class="resource">
+                        <span class="resource-label">TARP Funds:</span>
+                        <span id="funds-value" class="resource-value">$75B</span>
+                    </div>
+                    <div class="resource">
+                        <span class="resource-label">Unemployment:</span>
+                        <span id="unemployment-value" class="resource-value">9.5%</span>
+                    </div>
+                    <div class="resource">
+                        <span class="resource-label">Political Capital:</span>
+                        <div class="meter">
+                            <div id="political-meter" class="meter-fill" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    <div class="resource">
+                        <span class="resource-label">Market Confidence:</span>
+                        <div class="meter">
+                            <div id="confidence-meter" class="meter-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="resource">
+                        <span class="resource-label">Public Support:</span>
+                        <div class="meter">
+                            <div id="public-meter" class="meter-fill" style="width: 30%"></div>
+                        </div>
+                    </div>
+                    <div class="resource">
+                        <span class="resource-label">Bank Capital Ratio:</span>
+                        <span id="bank-capital-value" class="resource-value">8.2%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div id="scene-content" class="scene-content">
+                    <!-- Dynamic content will go here -->
+                </div>
+
+                <div id="advisors" class="advisors-section">
+                    <!-- Advisor opinions will appear here -->
+                </div>
+
+                <div id="choices" class="choices-section">
+                    <!-- Choice buttons will appear here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="header">
+                <h1>Policy Outcome Analysis</h1>
+                <h2 id="results-title">Your Results</h2>
+            </div>
+            <div class="content">
+                <div id="results-content" class="advanced-results">
+                    <!-- Advanced results with charts will be populated here -->
+                </div>
+                <div class="results-actions">
+                    <button id="replay-btn" class="primary-btn">Run New Simulation</button>
+                    <button id="compare-btn" class="secondary-btn">Compare to Historical Outcome</button>
+                    <button id="export-data-btn" class="secondary-btn">Export Data for Research</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic References Screen -->
+        <div id="references-screen" class="screen">
+            <div class="header">
+                <h1>Academic Literature & Research</h1>
+            </div>
+            <div class="content">
+                <div class="history-content">
+                    <h3>Key Academic Papers on the Financial Crisis & Housing Policy</h3>
+                    
+                    <h4>Household Debt and the Crisis</h4>
+                    <div class="paper-reference">
+                        <p><span class="paper-authors">Mian, Atif & Sufi, Amir</span> <span class="paper-year">(2014)</span></p>
+                        <p class="paper-title">House of Debt: How They (and You) Caused the Great Recession, and How We Can Prevent It from Happening Again</p>
+                        <p class="paper-finding"><strong>Key Finding:</strong> Household debt, not bank losses, was the primary driver of recession depth. Areas with higher household leverage experienced larger consumption declines and employment losses.</p>
+                        <p class="paper-implication"><strong>Policy Implication:</strong> Direct household debt relief would have been more effective than bank recapitalization for economic recovery.</p>
+                    </div>
+
+                    <div class="paper-reference">
+                        <p><span class="paper-authors">Adelino, Manuel, Schoar, Antoinette & Severino, Felipe</span> <span class="paper-year">(2016)</span></p>
+                        <p class="paper-title">"Loan Originations and Defaults in the Mortgage Crisis: The Role of the Middle Class"</p>
+                        <p class="paper-finding"><strong>Key Finding:</strong> Middle-income borrowers in middle-income neighborhoods accounted for the majority of defaults during the crisis, not just subprime borrowers.</p>
+                        <p class="paper-implication"><strong>Policy Implication:</strong> Crisis was broader than "subprime" narrative; programs needed wide eligibility.</p>
+                    </div>
+
+                    <h4>Program Evaluation</h4>
+                    <div class="paper-reference">
+                        <p><span class="paper-authors">Agarwal, Sumit, Amromin, Gene, Ben-David, Itzhak, Chomsisengphet, Souphala & Evanoff, Douglas</span> <span class="paper-year">(2017)</span></p>
+                        <p class="paper-title">"Policy Intervention in Debt Renegotiation: Evidence from the Home Affordable Modification Program"</p>
+                        <p class="paper-finding"><strong>Key Finding:</strong> HAMP reduced foreclosures but at a cost of $60,000+ per prevented default. Many modifications were temporary.</p>
+                        <p class="paper-implication"><strong>Policy Implication:</strong> Program helped but efficiency was low; design matters for cost-effectiveness.</p>
+                    </div>
+
+                    <h4>Fiscal Multipliers</h4>
+                    <div class="paper-reference">
+                        <p><span class="paper-authors">Nakamura, Emi & Steinsson, Jón</span> <span class="paper-year">(2014)</span></p>
+                        <p class="paper-title">"Fiscal Stimulus in a Monetary Union: Evidence from US Regions"</p>
+                        <p class="paper-finding"><strong>Key Finding:</strong> Government spending multipliers can exceed 1.5 in a liquidity trap with fixed interest rates.</p>
+                        <p class="paper-implication"><strong>Policy Implication:</strong> Fiscal intervention was highly effective in 2009 zero-rate environment.</p>
+                    </div>
+
+                    <h4>Financial Crises</h4>
+                    <div class="paper-reference">
+                        <p><span class="paper-authors">Jordà, Òscar, Schularick, Moritz & Taylor, Alan M.</span> <span class="paper-year">(2013)</span></p>
+                        <p class="paper-title">"When Credit Bites Back"</p>
+                        <p class="paper-finding"><strong>Key Finding:</strong> Mortgage debt crises cause deeper and longer recessions than other credit booms.</p>
+                        <p class="paper-implication"><strong>Policy Implication:</strong> Housing debt relief could have shortened the recession significantly.</p>
+                    </div>
+
+                    <h4>Moral Hazard</h4>
+                    <div class="paper-reference">
+                        <p><span class="paper-authors">Farhi, Emmanuel & Tirole, Jean</span> <span class="paper-year">(2012)</span></p>
+                        <p class="paper-title">"Collective Moral Hazard, Maturity Mismatch, and Systemic Bailouts"</p>
+                        <p class="paper-finding"><strong>Key Finding:</strong> Expectation of bailouts encourages excessive risk-taking ex ante; but during crisis, ex post interventions may still be optimal.</p>
+                        <p class="paper-implication"><strong>Policy Implication:</strong> Moral hazard is real but crisis response shouldn't be held hostage to it; reform institutions after.</p>
+                    </div>
+
+                    <h3>Competing Theoretical Frameworks</h3>
+                    
+                    <div class="framework">
+                        <h4>New Keynesian / Demand-Side View</h4>
+                        <p><strong>Key Scholars:</strong> Stiglitz, Krugman, Romer</p>
+                        <p><strong>Core Insight:</strong> Aggregate demand shortfalls can persist; government can fill the gap</p>
+                        <p><strong>Crisis Diagnosis:</strong> Household debt overhang → consumption collapse → unemployment → more defaults (feedback loop)</p>
+                        <p><strong>Policy Prescription:</strong> Aggressive fiscal stimulus + household debt relief</p>
+                    </div>
+
+                    <div class="framework">
+                        <h4>Financial Accelerator / Credit Channel View</h4>
+                        <p><strong>Key Scholars:</strong> Bernanke, Gertler, Kiyotaki</p>
+                        <p><strong>Core Insight:</strong> Bank capital constraints amplify shocks through credit rationing</p>
+                        <p><strong>Crisis Diagnosis:</strong> Bank capital depletion → credit crunch → investment/consumption decline</p>
+                        <p><strong>Policy Prescription:</strong> Bank recapitalization + liquidity provision (housing recovers endogenously)</p>
+                    </div>
+
+                    <div class="framework">
+                        <h4>Balance Sheet Recession View</h4>
+                        <p><strong>Key Scholar:</strong> Richard Koo</p>
+                        <p><strong>Core Insight:</strong> When private sector deleverages, government must leverage up</p>
+                        <p><strong>Crisis Diagnosis:</strong> Both households and firms paying down debt regardless of interest rates</p>
+                        <p><strong>Policy Prescription:</strong> Massive government deficit spending (scale matters more than efficiency)</p>
+                    </div>
+
+                    <h3>What Actually Happened: The Empirical Record</h3>
+                    <p>By 2015:</p>
+                    <ul>
+                        <li>Housing prices recovered to pre-crisis levels in most markets</li>
+                        <li>Unemployment fell from 10% to below 6%</li>
+                        <li>No major bank failures occurred</li>
+                        <li>HAMP modified ~1 million mortgages (below 3-4 million goal)</li>
+                        <li>Recovery took 6+ years (longer than most post-war recessions)</li>
+                        <li>Wealth inequality increased significantly</li>
+                    </ul>
+                    
+                    <p><strong>The Counterfactual Debate:</strong> Would more aggressive household debt relief have produced faster recovery? The evidence is mixed and contested.</p>
+                </div>
+                <button id="back-from-references-btn" class="primary-btn">Back to Game</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="advanced-game.js"></script>
+</body>
+</html>
+
