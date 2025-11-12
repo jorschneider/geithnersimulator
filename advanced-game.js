@@ -407,11 +407,6 @@ const scenes = [
         id: 1,
         title: "Six Months Later - Implementation Reality",
         content: `
-            <div style="text-align: center; margin-bottom: 25px;">
-                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&h=400&fit=crop&q=80" 
-                     alt="Business meeting and policy discussion" 
-                     style="width: 100%; max-width: 700px; height: 300px; object-fit: cover; border-radius: 12px; box-shadow: 0 6px 25px rgba(0,0,0,0.2);">
-            </div>
             <div class="scene-text">
                 <p>It's now six months after launching your program. The reality of implementation is setting in.</p>
                 <div class="geithner-quote">
@@ -430,11 +425,6 @@ const scenes = [
         id: 2,
         title: "Congressional Oversight Hearing",
         content: `
-            <div style="text-align: center; margin-bottom: 25px;">
-                <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=900&h=400&fit=crop&q=80" 
-                     alt="Congressional hearing room" 
-                     style="width: 100%; max-width: 700px; height: 300px; object-fit: cover; border-radius: 12px; box-shadow: 0 6px 25px rgba(0,0,0,0.2);">
-            </div>
             <div class="scene-text">
                 <p>You're testifying before the Congressional Oversight Panel. Elizabeth Warren is grilling you.</p>
                 <p><strong>Sen. Warren:</strong> "Mr. Secretary, you promised to help millions of homeowners. Where are the results?"</p>
@@ -451,11 +441,6 @@ const scenes = [
         id: 3,
         title: "Unexpected Crisis - Europe Contagion",
         content: `
-            <div style="text-align: center; margin-bottom: 25px;">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&h=400&fit=crop&q=80" 
-                     alt="European financial district" 
-                     style="width: 100%; max-width: 700px; height: 300px; object-fit: cover; border-radius: 12px; box-shadow: 0 6px 25px rgba(0,0,0,0.2);">
-            </div>
             <div class="scene-text">
                 <p>Breaking news: Greece is on the verge of default. European sovereign debt crisis is spreading to Ireland, Portugal, Spain.</p>
                 <p>Your team estimates U.S. banks have $2.4 trillion in European exposure. A full European meltdown could trigger another U.S. financial crisis.</p>
@@ -475,11 +460,6 @@ const scenes = [
         id: 4,
         title: "The Stress Test Gamble - May 2009",
         content: `
-            <div style="text-align: center; margin-bottom: 25px;">
-                <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&h=400&fit=crop&q=80" 
-                     alt="Financial charts and market data" 
-                     style="width: 100%; max-width: 700px; height: 300px; object-fit: cover; border-radius: 12px; box-shadow: 0 6px 25px rgba(0,0,0,0.2);">
-            </div>
             <div class="scene-text">
                 <p>You face perhaps your most consequential decision: How transparent should the bank stress tests be?</p>
                 <p>Your team has completed examining the 19 largest banks. The results show capital shortfalls, but banks are fighting disclosure. They fear transparency will trigger runs.</p>
