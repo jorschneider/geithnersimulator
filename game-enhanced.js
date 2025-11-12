@@ -21,6 +21,11 @@ const scenes = [
         id: 0,
         title: "The Oval Office - First Briefing",
         content: `
+            <div style="text-align: center; margin-bottom: 25px;">
+                <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&h=400&fit=crop&q=80" 
+                     alt="White House Oval Office" 
+                     style="width: 100%; max-width: 700px; height: 300px; object-fit: cover; border-radius: 12px; box-shadow: 0 6px 25px rgba(0,0,0,0.2);">
+            </div>
             <div class="scene-text">
                 <p>You're sitting in the Roosevelt Room with President Obama, Rahm Emanuel, and Larry Summers. The President looks grim.</p>
                 <p><strong>President Obama:</strong> "Tim, we're getting killed on this housing thing. We saved Wall Street, but people are losing their homes. What's your plan?"</p>

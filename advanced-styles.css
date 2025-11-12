@@ -501,6 +501,31 @@
     max-height: 350px;
 }
 
+/* Image Styling */
+.scene-text img,
+.content img {
+    display: block;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scene-text img:hover,
+.content img:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 768px) {
+    .scene-text img,
+    .content img {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 250px;
+    }
+}
+
 .bar-chart {
     display: flex;
     align-items: flex-end;
